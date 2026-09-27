@@ -1,6 +1,18 @@
+<?php
+  include('./config/db.php');
+
+  $order = $conn->query("SELECT COUNT(id) AS totalOrders FROM orders");
+  $tOrders = $order->fetch_assoc();
+
+  $user = $conn->query("SELECT COUNT(id) AS totalUsers FROM users");
+  $tUsers = $user->fetch_assoc();
+?>
 <main>
 <!-- ══════════ HERO ══════════ -->
 <section id="home">
+  <video autoplay muted loop playsinline id="bg-video">
+    <source src="./assets/video/main.mp4" type="video/mp4">
+  </video>
   <div class="hero-inner">
     <div class="hero-left">
       <div class="hero-tag"><span class="dot"></span> Available for Freelance Work</div>
@@ -19,8 +31,8 @@
       </div>
       <div class="hero-stats">
         <div><div class="stat-num">4+</div><div class="stat-label">Years Experience</div></div>
-        <div><div class="stat-num">20+</div><div class="stat-label">Projects Done</div></div>
-        <div><div class="stat-num">15+</div><div class="stat-label">Happy Clients</div></div>
+        <div><div class="stat-num"><?= $tOrders['totalOrders'] . "+" ?></div><div class="stat-label">Projects Done</div></div>
+        <div><div class="stat-num"><?= $tUsers['totalUsers'] . "+" ?></div><div class="stat-label">Happy Clients</div></div>
       </div>
     </div>
     <div class="hero-visual">

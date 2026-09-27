@@ -128,3 +128,26 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
+
+
+// cookies bar js
+const accept  = document.querySelector('.accept');
+const decline = document.querySelector('.decline');
+const setting = document.querySelector('.setting');
+const cookies = document.querySelector('.cookies_container');
+
+window.addEventListener('load', function(){
+  cookies.classList.remove("deactive");
+});
+
+accept.addEventListener("click", function(){
+  cookies.classList.add("deactive");
+});
+
+decline.addEventListener("click", function(){
+  cookies.classList.add("deactive");
+});
+
+setting.addEventListener("click", function(){
+  cookies.classList.add("deactive");
+});

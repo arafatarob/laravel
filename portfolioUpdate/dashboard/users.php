@@ -64,12 +64,12 @@ session_start();
                     <a href="#"><i class="fa-solid fa-trash-can"></i></a>
                   </div>
                   <div class="edit">
-                    <a href="#"><i class="fa-solid fa-pen-ruler"></i></a>
+                    <a href="../action/edit_user.php?id=<?php $users['id'] ?>"><i class="fa-solid fa-pen-ruler"></i></a>
                   </div>
                 <?php } ?>
                 <?php if($_SESSION['user_role'] === 'Manager'){ ?>
                   <div class="edit">
-                    <a href="#"><i class="fa-solid fa-pen-ruler"></i></a>
+                    <a href="../action/edit_user.php?id=<?php $users['id'] ?>"><i class="fa-solid fa-pen-ruler"></i></a>
                   </div>
                   <?php } ?>
               </td>

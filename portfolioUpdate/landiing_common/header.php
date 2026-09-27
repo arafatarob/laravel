@@ -8,6 +8,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Arafat Hossain — Digital Marketer & Frontend Developer" />
+  <meta name="keywords" content="digital marketing, frontend developer, html, css, javascript, facebook ads, google ads, youtube seo, web developer, full stack developer, fullstack developer, marketer, market place, outreach, AI" />
   <title>Arafat Hossain — Digital Marketer & Frontend Developer</title>
   <script src="https://kit.fontawesome.com/e68d9b315c.js" crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />

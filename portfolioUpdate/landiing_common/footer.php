@@ -10,7 +10,7 @@
   color: var(--bg-dark-blue);
   box-shadow: var(--box-shadow);
   border: var(--border);
-  left: 15px;
+  right: 15px;
   bottom: 15px;
   font-size: 20px;
   display: flex;
@@ -50,6 +50,8 @@ footer .top_bar a i {
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#skills">Services</a>
+    </nav>
+    <nav class="footer-nav">
       <a href="#projects">Projects</a>
       <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
@@ -66,7 +68,8 @@ footer .top_bar a i {
   </div>
 </footer>
 
-<?php include __DIR__ . '/../assistant_widget.php'; ?>
+<?php include('cookies.php') ?>
+
 
 <!-- ══════════ PROJECT MODALS ══════════ -->
 

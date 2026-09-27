@@ -283,9 +283,10 @@
  }
 
  .sidebar_menu ul li.active a {
-     transform: translateX(15px);
-     font-size: 21px;
- }
+    transform: translateX(15px);
+    font-size: 21px;
+    letter-spacing: 3px;
+}
 
  .sidebar_menu ul li.active a i {
      color: var(--cyan);

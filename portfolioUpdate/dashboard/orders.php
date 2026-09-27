@@ -57,6 +57,7 @@ session_start();
               <select class="form-controll" name="status">
                 <option value="">select</option>
                 <option value="pending">pending</option>
+                <option value="processing">processing</option>
                 <option value="completed">completed</option>
                 <option value="cancalled">cancalled</option>
               </select>
