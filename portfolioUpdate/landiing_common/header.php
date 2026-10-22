@@ -11,6 +11,7 @@
   <meta name="description" content="Arafat Hossain — Digital Marketer & Frontend Developer" />
   <meta name="keywords" content="digital marketing, frontend developer, html, css, javascript, facebook ads, google ads, youtube seo, web developer, full stack developer, fullstack developer, marketer, market place, outreach, AI" />
   <title>Arafat Hossain — Digital Marketer & Frontend Developer</title>
+  <link rel="icon" type="image/x-icon" href="./assets/img/logo.jpg?v=2">
   <script src="https://kit.fontawesome.com/e68d9b315c.js" crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -319,11 +320,11 @@
   <?php if (!isset($_SESSION['user_role'])) { ?>
 
     <div class="header-btns">
-      <span class="btn-outline">
+      <!-- <span class="btn-outline">
         <a href="./auth/login.php">Login</a>
-      </span>
+      </span> -->
       <span class="btn-primary">
-        <a href="./auth/user_singup.php">Sign Up</a>
+        <a href="./auth/user_singup.php">get started</a>
       </span>
     </div>
 

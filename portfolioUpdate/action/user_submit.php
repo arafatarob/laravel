@@ -5,7 +5,9 @@
         $name = $_POST['name'];
         $email = $_POST['email'];
         $role = $_POST['role'];
-        $password = $_POST['password'];
+
+        $raw_password = $_POST['password'];
+        $password = password_hash($raw_password, PASSWORD_DEFAULT);
 
         $insert = $conn->query("INSERT INTO users(name, email, role, password)
         VALUES('$name', '$email', '$role', '$password')

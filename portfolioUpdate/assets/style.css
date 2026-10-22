@@ -141,6 +141,9 @@
    display: flex;
    align-items: center;
    gap: 2rem;
+   width: 100%;
+   justify-content: end;
+   padding: 0 10px 0 0;
  }
 
  nav a {
@@ -208,6 +211,9 @@
    transition: opacity 0.2s, transform 0.15s;
    font-family: inherit;
    text-decoration: none;
+   text-transform: uppercase;
+   display: inline-block;
+   width: 132px;
  }
 
  .btn-primary:hover {
@@ -342,17 +348,17 @@
  }
 
  #home::before {
-    content: "";
-    position: absolute;
-    background: var(--bg2);
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1;
-    opacity: 0.9;
-    pointer-events: none;
-}
+   content: "";
+   position: absolute;
+   background: var(--bg2);
+   top: 0;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   z-index: 1;
+   opacity: 0.9;
+   pointer-events: none;
+ }
 
  #bg-video {
    position: absolute;
@@ -514,102 +520,65 @@
 
  /* HERO VISUAL */
  .hero-visual {
-   display: flex;
-   justify-content: center;
-   align-items: center;
    position: relative;
  }
 
  .avatar-ring {
-   position: relative;
-   width: 320px;
-   height: 320px;
- }
-
- .avatar-ring::before {
-   content: '';
-   position: absolute;
-   inset: -3px;
-   border-radius: 50%;
-   background: conic-gradient(var(--cyan), var(--purple), var(--cyan));
-   animation: spin 6s linear infinite;
- }
-
- @keyframes spin {
-   to {
-     transform: rotate(360deg);
-   }
- }
-
- .avatar-ring::after {
-   content: '';
-   position: absolute;
-   inset: -10px;
-   border-radius: 50%;
-   background: conic-gradient(rgba(0, 229, 255, 0.12), rgba(168, 85, 247, 0.12), rgba(0, 229, 255, 0.12));
-   animation: spin 10s linear infinite reverse;
- }
-
- .avatar-inner {
-   position: absolute;
-   inset: 3px;
-   border-radius: 50%;
-   background: var(--bg2);
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   z-index: 1;
-   overflow: hidden;
- }
-
- .avatar-initials {
-   font-family: 'Space Grotesk', sans-serif;
-   font-size: 5rem;
-   font-weight: 700;
-   background: linear-gradient(135deg, var(--cyan), var(--purple));
-   -webkit-background-clip: text;
-   -webkit-text-fill-color: transparent;
-   background-clip: text;
- }
-
- .float-badge {
-   position: absolute;
-   padding: 0.6rem 1rem;
-   background: var(--glass);
-   backdrop-filter: blur(12px);
-   border: 1px solid var(--border);
-   border-radius: 10px;
-   font-size: 0.8rem;
-   font-weight: 500;
-   white-space: nowrap;
-   z-index: 2;
- }
-
- .float-badge.top-left {
-   top: 20px;
-   left: -20px;
-   color: var(--cyan);
-   animation: floatY 4s ease-in-out infinite;
- }
-
- .float-badge.bottom-right {
-   bottom: 20px;
-   right: -20px;
-   color: var(--purple);
-   animation: floatY 4s ease-in-out infinite 2s;
- }
-
- @keyframes floatY {
-
-   0%,
-   100% {
-     transform: translateY(0)
-   }
-
-   50% {
-     transform: translateY(-10px)
-   }
- }
+      position: relative;
+      width: 320px; height: 320px;
+    }
+    .avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: conic-gradient(var(--cyan), var(--purple), var(--cyan));
+      animation: spin 6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      background: conic-gradient(rgba(0,229,255,0.12), rgba(168,85,247,0.12), rgba(0,229,255,0.12));
+      animation: spin 10s linear infinite reverse;
+    }
+    .avatar-inner {
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--bg2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .avatar-initials {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .float-badge {
+      position: absolute;
+      padding: 0.6rem 1rem;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    .float-badge.top-left { top: 20px; left: -20px; color: var(--cyan); animation: floatY 4s ease-in-out infinite; }
+    .float-badge.bottom-right { bottom: 20px; right: 228px; color: var(--purple); animation: floatY 4s ease-in-out infinite 2s; }
+    @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
 
  /* ── ABOUT ── */
  #about {

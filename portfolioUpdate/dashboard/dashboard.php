@@ -44,13 +44,13 @@ session_start();
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
-    <?php if($_SESSION['user_role'] === 'CEO' || $_SESSION['user_role'] === 'Manager')
+    <?php if($_SESSION['user_role'] === 'CEO' || $_SESSION['user_role'] === 'Manager'){
 
     ?>
       <title> <?php echo $_SESSION['user_role'] . " " . 'Dashboard' ?> </title>
-  <? }else{ ?>
+  <?php }else{ ?>
       <title> <?php echo $_SESSION['user_role'] . " " . 'Dashboard' ?> </title>
-    <?}?>
+    <?php }?>
     <script src="https://kit.fontawesome.com/e68d9b315c.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="../assets/dashboard.css">
     <style media="screen">

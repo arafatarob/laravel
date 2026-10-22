@@ -105,7 +105,7 @@ footer .top_bar a i {
     </div>
     <div class="modal-footer">
       <a href="#" class="btn-lg ghost" style="font-size:0.88rem;padding:0.7rem 1.4rem;"><i class="fab fa-github"></i> Source Code</a>
-      <a href="#" class="btn-lg primary" style="font-size:0.88rem;padding:0.7rem 1.4rem;"><i class="fa fa-external-link-alt"></i> Live Demo</a>
+      <a href="./index.php" target="_blank" class="btn-lg primary" style="font-size:0.88rem;padding:0.7rem 1.4rem;"><i class="fa fa-external-link-alt"></i> Live Demo</a>
     </div>
   </div>
 </div>
@@ -143,45 +143,7 @@ footer .top_bar a i {
     </div>
     <div class="modal-footer">
       <a href="#" class="btn-lg ghost" style="font-size:0.88rem;padding:0.7rem 1.4rem;"><i class="fab fa-github"></i> Source Code</a>
-      <a href="#" class="btn-lg primary" style="font-size:0.88rem;padding:0.7rem 1.4rem;"><i class="fa fa-external-link-alt"></i> Live Demo</a>
-    </div>
-  </div>
-</div>
-
-<!-- Alga Modal -->
-<div class="modal-overlay" id="modal-alga">
-  <div class="modal-box">
-    <div class="modal-top" style="background:linear-gradient(135deg,rgba(0,229,255,0.08),rgba(168,85,247,0.06))">
-      <button class="modal-close" onclick="closeModal('alga')"><i class="fa fa-times"></i></button>
-      <i class="fa fa-spider" style="color:var(--cyan);opacity:0.6"></i>
-    </div>
-    <div class="modal-content">
-      <span class="modal-badge" style="background:rgba(0,229,255,0.1);color:var(--cyan);border:1px solid rgba(0,229,255,0.2)">SaaS Frontend</span>
-      <div class="modal-title">Alga (alga-fe)</div>
-      <div class="modal-subtitle">Scraping Platform Frontend Architecture</div>
-      <p class="modal-desc">Designed and built the complete frontend architecture for Alga, a web scraping platform. Focused on modularity, performance, and developer experience — with real-time dashboards, job schedulers, and data visualization components.</p>
-      <div class="modal-section-title">Key Features</div>
-      <ul class="feature-list">
-        <li><i class="fa fa-check-circle"></i> Modular React component architecture</li>
-        <li><i class="fa fa-check-circle"></i> Real-time scrape monitoring dashboard</li>
-        <li><i class="fa fa-check-circle"></i> Job scheduling and queue management UI</li>
-        <li><i class="fa fa-check-circle"></i> Data visualization with charts and tables</li>
-        <li><i class="fa fa-check-circle"></i> REST API integration layer</li>
-        <li><i class="fa fa-check-circle"></i> Responsive admin panel design</li>
-      </ul>
-      <div class="modal-section-title">Tech Stack</div>
-      <div class="modal-stack">
-        <span class="tag cyan">React</span>
-        <span class="tag cyan">Next.js</span>
-        <span class="tag purple">REST API</span>
-        <span class="tag cyan">TypeScript</span>
-        <span class="tag purple">Chart.js</span>
-        <span class="tag cyan">Tailwind</span>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <a href="#" class="btn-lg ghost" style="font-size:0.88rem;padding:0.7rem 1.4rem;"><i class="fab fa-github"></i> Source Code</a>
-      <a href="#" class="btn-lg primary" style="font-size:0.88rem;padding:0.7rem 1.4rem;"><i class="fa fa-external-link-alt"></i> Live Demo</a>
+      <a href="https://handi-mobilite.fr/" target="_blank" class="btn-lg primary" style="font-size:0.88rem;padding:0.7rem 1.4rem;"><i class="fa fa-external-link-alt"></i> Live Demo</a>
     </div>
   </div>
 </div>
@@ -219,12 +181,48 @@ footer .top_bar a i {
     </div>
     <div class="modal-footer">
       <a href="#" class="btn-lg ghost" style="font-size:0.88rem;padding:0.7rem 1.4rem;"><i class="fab fa-github"></i> Source Code</a>
-      <a href="#" class="btn-lg primary" style="font-size:0.88rem;padding:0.7rem 1.4rem;"><i class="fa fa-external-link-alt"></i> Live Demo</a>
+      <a href="./projects/pos/index.php" target="_blank" class="btn-lg primary" style="font-size:0.88rem;padding:0.7rem 1.4rem;"><i class="fa fa-external-link-alt"></i> Live Demo</a>
     </div>
   </div>
 </div>
 
 
+
+<!-- honey Modal -->
+<div class="modal-overlay" id="modal-honey">
+  <div class="modal-box">
+    <div class="modal-top" style="background:linear-gradient(135deg,rgba(168,85,247,0.1),rgba(0,229,255,0.06))">
+      <button class="modal-close" onclick="closeModal('pos')"><i class="fa fa-times"></i></button>
+      <i class="fa fa-cash-register" style="color:var(--purple);opacity:0.6"></i>
+    </div>
+    <div class="modal-content">
+      <span class="modal-badge" style="background:rgba(168,85,247,0.1);color:#C084FC;border:1px solid rgba(168,85,247,0.2)">Enterprise System</span>
+      <div class="modal-title">Honey Landing Page</div>
+      <div class="modal-subtitle">E-Commerce Landing Page · Retail Solution</div>
+      <p class="modal-desc">E-commerce Honey Landing Page using by HTML, CSS, JavaScript.</p>
+      <div class="modal-section-title">Key Features</div>
+      <ul class="feature-list">
+        <li><i class="fa fa-check-circle"></i> Smart cart with real-time price calculation</li>
+        <li><i class="fa fa-check-circle"></i> Product inventory management system</li>
+        <li><i class="fa fa-check-circle"></i> Customer records and purchase history</li>
+        <li><i class="fa fa-check-circle"></i> Printable receipts and billing logic</li>
+        <li><i class="fa fa-check-circle"></i> Discount and tax configuration</li>
+        <li><i class="fa fa-check-circle"></i> Daily/monthly sales reports</li>
+      </ul>
+      <div class="modal-section-title">Tech Stack</div>
+      <div class="modal-stack">
+        <span class="tag purple">HTML</span>
+        <span class="tag purple">CSS</span>
+        <span class="tag cyan">Slick Slider</span>
+        <span class="tag cyan">JavaScript</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="#" class="btn-lg ghost" style="font-size:0.88rem;padding:0.7rem 1.4rem;"><i class="fab fa-github"></i> Source Code</a>
+      <a href="./projects/honey/index.html" target="_blank" class="btn-lg primary" style="font-size:0.88rem;padding:0.7rem 1.4rem;"><i class="fa fa-external-link-alt"></i> Live Demo</a>
+    </div>
+  </div>
+</div>
 
 
 

@@ -55,29 +55,7 @@
         </div>
       </div>
 
-      <!-- Project 3: Alga -->
-      <div class="project-card">
-        <div class="project-thumb" style="background:linear-gradient(135deg,rgba(0,229,255,0.08),rgba(168,85,247,0.06))">
-          <i class="fa fa-spider thumb-icon" style="color:var(--cyan)"></i>
-          <span class="thumb-label tag cyan">SaaS Frontend</span>
-        </div>
-        <div class="project-body">
-          <div class="project-name">Alga (alga-fe)</div>
-          <div class="project-desc">Frontend architecture for a web scraping platform. Designed modular, scalable React components for data visualization, job scheduling, and real-time scrape monitoring dashboards.</div>
-          <div class="project-stack">
-            <span class="tag cyan">React</span>
-            <span class="tag cyan">Next.js</span>
-            <span class="tag purple">REST API</span>
-            <span class="tag cyan">Dashboard UI</span>
-          </div>
-          <div class="project-footer">
-            <button class="btn-detail" onclick="openModal('alga')">View Details</button>
-            <button class="btn-code"><i class="fab fa-github"></i></button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 4: POS System -->
+      <!-- Project 3: POS System -->
       <div class="project-card">
         <div class="project-thumb" style="background:linear-gradient(135deg,rgba(168,85,247,0.1),rgba(0,229,255,0.06))">
           <i class="fa fa-cash-register thumb-icon" style="color:var(--purple)"></i>
@@ -94,6 +72,28 @@
           </div>
           <div class="project-footer">
             <button class="btn-detail" onclick="openModal('pos')">View Details</button>
+            <button class="btn-code"><i class="fab fa-github"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3: Honey landing page -->
+      <div class="project-card">
+        <div class="project-thumb" style="background:linear-gradient(135deg,rgba(168,85,247,0.1),rgba(0,229,255,0.06))">
+          <i class="fa fa-cash-register thumb-icon" style="color:var(--purple)"></i>
+          <span class="thumb-label tag purple">Enterprise</span>
+        </div>
+        <div class="project-body">
+          <div class="project-name">Honey Landing Page</div>
+          <div class="project-desc">E-commerce Honey Landing Page using by HTML, CSS, JavaScript.</div>
+          <div class="project-stack">
+            <span class="tag purple">HTML</span>
+            <span class="tag purple">CSS</span>
+            <span class="tag cyan">Slick Slider</span>
+            <span class="tag cyan">JavaScript</span>
+          </div>
+          <div class="project-footer">
+            <button class="btn-detail" onclick="openModal('honey')">View Details</button>
             <button class="btn-code"><i class="fab fa-github"></i></button>
           </div>
         </div>
