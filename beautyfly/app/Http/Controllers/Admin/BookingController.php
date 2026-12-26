@@ -6,6 +6,8 @@ use App\Enums\BookingStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Services\AuditLogger;
+use App\Services\BeautyFlyNotificationService;
+use App\Services\BookingService;
 use App\Services\SessionTracker;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -36,11 +38,15 @@ class BookingController extends Controller
         Booking $booking,
         SessionTracker $sessions,
         AuditLogger $audit,
+        BeautyFlyNotificationService $notifications,
     ): RedirectResponse {
         $data = $request->validate([
             'status' => ['required', 'in:pending,confirmed,completed,cancelled,no-show'],
         ]);
         $old = $booking->only(['status', 'session_number']);
+        if ($old['status'] === BookingStatus::Completed->value && $data['status'] !== BookingStatus::Completed->value) {
+            return back()->withErrors(['status' => 'সম্পন্ন বুকিংয়ের অবস্থা পরিবর্তন করা যাবে না।']);
+        }
 
         if ($data['status'] === BookingStatus::Completed->value) {
             $sessions->completeBooking($booking, $request->user()->id);
@@ -49,9 +55,34 @@ class BookingController extends Controller
             $booking->update(['status' => $data['status']]);
         }
 
+        if ($data['status'] === BookingStatus::Confirmed->value && $old['status'] !== BookingStatus::Confirmed->value) {
+            $notifications->queueBookingEvent($booking, 'booking_confirmation');
+        } elseif ($data['status'] === BookingStatus::Cancelled->value && $old['status'] !== BookingStatus::Cancelled->value) {
+            $notifications->queueBookingEvent($booking, 'cancel_notice');
+        }
+
         $audit->record('booking_status_updated', $booking, $old, $booking->only(['status', 'session_number']));
 
         return back()->with('status', 'বুকিংয়ের অবস্থা আপডেট হয়েছে।');
+    }
+
+    public function reschedule(
+        Request $request,
+        Booking $booking,
+        BookingService $bookings,
+        AuditLogger $audit,
+        BeautyFlyNotificationService $notifications,
+    ): RedirectResponse {
+        $data = $request->validate([
+            'date' => ['required', 'date', 'after_or_equal:today'],
+            'time' => ['required', 'date_format:H:i'],
+        ]);
+        $old = $booking->only(['starts_at', 'ends_at']);
+        $booking = $bookings->reschedule($booking, $data['date'], $data['time']);
+        $audit->record('booking_rescheduled', $booking, $old, $booking->only(['starts_at', 'ends_at']));
+        $notifications->queueBookingEvent($booking, 'reschedule_notice', (string) $booking->starts_at->timestamp);
+
+        return back()->with('status', 'বুকিংয়ের সময় পরিবর্তন হয়েছে।');
     }
 
     public function export(AuditLogger $audit): Response

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\BookingStatus;
 use App\Models\Booking;
+use App\Models\Client;
 use App\Models\Service;
 use App\Models\ServiceSession;
 use Illuminate\Support\Carbon;
@@ -21,6 +22,7 @@ class SessionTracker
                 throw ValidationException::withMessages(['status' => 'Cancelled bookings cannot be completed.']);
             }
 
+            Client::query()->lockForUpdate()->findOrFail($locked->client_id);
             $existing = ServiceSession::query()->where('booking_id', $locked->id)->first();
             if ($existing) {
                 return $existing;
@@ -34,7 +36,9 @@ class SessionTracker
                 ->first();
 
             $number = ($previous?->session_number ?? 0) + 1;
-            $gap = $locked->service->gapForSession($number);
+            $service = $locked->service;
+            $withinRecommendedSessions = ! $service->recommended_sessions || $number < $service->recommended_sessions;
+            $gap = $withinRecommendedSessions ? $service->gapForSession($number) : null;
             $completedAt = now();
 
             $session = ServiceSession::create([
@@ -54,7 +58,7 @@ class SessionTracker
             ]);
 
             return $session;
-        });
+        }, attempts: 3);
     }
 
     public function recordPreviousSession(
@@ -72,6 +76,7 @@ class SessionTracker
         }
 
         return DB::transaction(function () use ($clientId, $serviceId, $completedAt, $gapOverride, $overrideReason, $recordedBy): ServiceSession {
+            Client::query()->lockForUpdate()->findOrFail($clientId);
             $service = Service::query()->findOrFail($serviceId);
             $last = ServiceSession::query()
                 ->where('client_id', $clientId)
@@ -80,7 +85,8 @@ class SessionTracker
                 ->orderByDesc('session_number')
                 ->first();
             $number = ($last?->session_number ?? 0) + 1;
-            $gap = $gapOverride ?? $service->gapForSession($number);
+            $withinRecommendedSessions = ! $service->recommended_sessions || $number < $service->recommended_sessions;
+            $gap = $withinRecommendedSessions ? ($gapOverride ?? $service->gapForSession($number)) : null;
             $date = Carbon::parse($completedAt);
 
             return ServiceSession::create([
@@ -93,6 +99,6 @@ class SessionTracker
                 'gap_override_reason' => $gapOverride ? $overrideReason : null,
                 'recorded_by' => $recordedBy,
             ]);
-        });
+        }, attempts: 3);
     }
 }
