@@ -6,14 +6,26 @@ use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\ClientController as AdminClientController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ModeratorController;
+use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\SessionController as AdminSessionController;
 use App\Http\Controllers\Admin\StudioController;
+use App\Http\Controllers\PublicPageController;
+use App\Http\Controllers\RobotsController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [PublicPageController::class, 'home'])->name('home');
+Route::get('/services', [PublicPageController::class, 'services'])->name('services.index');
+Route::get('/services/{service:slug}', [PublicPageController::class, 'service'])->name('services.show');
+Route::get('/pricing', [PublicPageController::class, 'pricing'])->name('pricing');
+Route::get('/gallery', [PublicPageController::class, 'gallery'])->name('gallery');
+Route::get('/about', [PublicPageController::class, 'about'])->name('about');
+Route::get('/contact', [PublicPageController::class, 'contact'])->name('contact');
+Route::get('/privacy', [PublicPageController::class, 'privacy'])->name('privacy');
+Route::get('/book-now', [PublicPageController::class, 'booking'])->middleware('throttle:20,1')->name('booking.create');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('/robots.txt', RobotsController::class)->name('robots');
 
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware('guest')->group(function (): void {
@@ -43,6 +55,8 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
             Route::delete('/gallery/{image}', [StudioController::class, 'deleteGalleryImage'])->name('gallery.destroy');
             Route::get('/templates', [StudioController::class, 'templates'])->name('templates.index');
             Route::put('/templates/{template}', [StudioController::class, 'updateTemplate'])->name('templates.update');
+            Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+            Route::post('/notifications/{notification}/retry', [NotificationController::class, 'retry'])->name('notifications.retry');
             Route::get('/audit', [AuditLogController::class, 'index'])->name('audit.index');
             Route::get('/audit/export', [AuditLogController::class, 'export'])->name('audit.export');
         });
@@ -52,6 +66,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
             Route::get('/bookings/export', [AdminBookingController::class, 'export'])->name('bookings.export');
             Route::get('/bookings/{booking}', [AdminBookingController::class, 'show'])->name('bookings.show');
             Route::patch('/bookings/{booking}/status', [AdminBookingController::class, 'updateStatus'])->name('bookings.status');
+            Route::patch('/bookings/{booking}/reschedule', [AdminBookingController::class, 'reschedule'])->name('bookings.reschedule');
         });
 
         Route::middleware('permission:clients')->group(function (): void {
