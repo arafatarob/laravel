@@ -41,6 +41,9 @@ class BookingWizardTest extends TestCase
             ->set('time', '10:00')
             ->call('continueToClient')
             ->assertSet('step', 3)
+            ->assertSet('selectedDate', '2026-12-27')
+            ->assertSet('selectedTime', '10:00')
+            ->set('date', '')
             ->set('clientName', 'Beauty Client')
             ->set('phone', '01712345678')
             ->set('email', 'client@example.com')
@@ -54,6 +57,7 @@ class BookingWizardTest extends TestCase
         $this->assertMatchesRegularExpression('/^BF-[A-Z0-9]{8}$/', $wizard->get('bookingCode'));
         $this->assertDatabaseCount('bookings', 1);
         $this->assertSame('pending', Booking::query()->firstOrFail()->status);
+        $this->assertSame('2026-12-27 10:00:00', Booking::query()->firstOrFail()->starts_at->format('Y-m-d H:i:s'));
     }
 
     public function test_confirm_revalidates_booking_date_before_creating_booking(): void
@@ -68,7 +72,7 @@ class BookingWizardTest extends TestCase
             ->set('phone', '01712345678')
             ->set('remindersConsent', '0')
             ->call('confirmBooking')
-            ->assertHasErrors(['date' => 'date_format']);
+            ->assertHasErrors(['selectedDate' => 'required']);
 
         $this->assertDatabaseCount('bookings', 0);
     }

@@ -9,6 +9,7 @@ use App\Support\BangladeshPhone;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 class BookingWizard extends Component
@@ -22,6 +23,12 @@ class BookingWizard extends Component
     public string $date = '';
 
     public string $time = '';
+
+    #[Locked]
+    public string $selectedDate = '';
+
+    #[Locked]
+    public string $selectedTime = '';
 
     public string $clientName = '';
 
@@ -60,6 +67,7 @@ class BookingWizard extends Component
     public function updatedCategory(): void
     {
         $this->serviceId = '';
+        $this->clearSelectedSlot();
     }
 
     public function updatedPhone(): void
@@ -100,6 +108,8 @@ class BookingWizard extends Component
             throw ValidationException::withMessages(['time' => 'এই সময়টি আর খালি নেই। অন্য সময় বেছে নিন।']);
         }
 
+        $this->selectedDate = $this->date;
+        $this->selectedTime = $this->time;
         $this->step = 3;
     }
 
@@ -146,6 +156,7 @@ class BookingWizard extends Component
 
     public function backToDate(): void
     {
+        $this->clearSelectedSlot();
         $this->step = 2;
     }
 
@@ -157,8 +168,8 @@ class BookingWizard extends Component
 
         $this->validate([
             'serviceId' => ['required', 'exists:services,id'],
-            'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
-            'time' => ['required', 'date_format:H:i'],
+            'selectedDate' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'selectedTime' => ['required', 'date_format:H:i'],
             'clientName' => ['required', 'string', 'min:2', 'max:120'],
             'phone' => ['required', 'regex:/^(?:\\+?88)?01[3-9]\\d{8}$/'],
             'whatsappPhone' => ['nullable', 'regex:/^(?:\\+?88)?01[3-9]\\d{8}$/'],
@@ -167,8 +178,8 @@ class BookingWizard extends Component
             'remindersConsent' => ['required', 'in:0,1'],
             'honeypot' => ['prohibited'],
         ], [
-            'date.date_format' => 'তারিখটি ক্যালেন্ডার থেকে আবার নির্বাচন করুন।',
-            'date.after_or_equal' => 'অতীতের তারিখে বুকিং করা যাবে না।',
+            'selectedDate.date_format' => 'তারিখটি ক্যালেন্ডার থেকে আবার নির্বাচন করুন।',
+            'selectedDate.after_or_equal' => 'অতীতের তারিখে বুকিং করা যাবে না।',
         ]);
         $key = 'booking:'.hash('sha256', request()->ip().'|'.BangladeshPhone::normalize($this->phone));
         if (RateLimiter::tooManyAttempts($key, 5)) {
@@ -178,8 +189,8 @@ class BookingWizard extends Component
         RateLimiter::hit($key, 3600);
         $booking = $bookings->create([
             'service_id' => (int) $this->serviceId,
-            'date' => $this->date,
-            'time' => $this->time,
+            'date' => $this->selectedDate,
+            'time' => $this->selectedTime,
             'name' => $this->clientName,
             'phone' => $this->phone,
             'whatsapp_phone' => $this->whatsappPhone ?: null,
@@ -223,5 +234,11 @@ class BookingWizard extends Component
     private function service(): Service
     {
         return Service::query()->findOrFail($this->serviceId);
+    }
+
+    private function clearSelectedSlot(): void
+    {
+        $this->selectedDate = '';
+        $this->selectedTime = '';
     }
 }
