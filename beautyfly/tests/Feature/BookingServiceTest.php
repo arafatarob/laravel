@@ -83,6 +83,15 @@ class BookingServiceTest extends TestCase
         $this->assertDatabaseCount('bookings', 0);
     }
 
+    public function test_invalid_date_returns_no_available_slots_without_throwing(): void
+    {
+        $service = Service::query()->where('slug', 'facial')->firstOrFail();
+        $bookingService = app(BookingService::class);
+
+        $this->assertSame([], $bookingService->availableSlots($service, '26-12-2026'));
+        $this->assertSame([], $bookingService->availableSlots($service, '2026-02-30'));
+    }
+
     private function data(int $serviceId, string $date): array
     {
         return [

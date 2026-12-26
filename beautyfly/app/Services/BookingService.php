@@ -19,7 +19,12 @@ class BookingService
 {
     public function availableSlots(Service $service, string $date): array
     {
-        $day = Carbon::parse($date, config('app.timezone'))->startOfDay();
+        $day = $this->parseDate($date);
+        if (! $day) {
+            return [];
+        }
+
+        $day->startOfDay();
         if ($day->lt(Carbon::today(config('app.timezone')))) {
             return [];
         }
@@ -213,5 +218,19 @@ class BookingService
         } while (Booking::query()->where('booking_code', $code)->exists());
 
         return $code;
+    }
+
+    private function parseDate(string $date): ?Carbon
+    {
+        if (! preg_match('/\A\d{4}-\d{2}-\d{2}\z/', $date)) {
+            return null;
+        }
+
+        [$year, $month, $day] = array_map('intval', explode('-', $date));
+        if (! checkdate($month, $day, $year)) {
+            return null;
+        }
+
+        return Carbon::createFromFormat('!Y-m-d', $date, config('app.timezone'));
     }
 }
