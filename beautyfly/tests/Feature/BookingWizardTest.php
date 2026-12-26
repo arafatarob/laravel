@@ -55,4 +55,21 @@ class BookingWizardTest extends TestCase
         $this->assertDatabaseCount('bookings', 1);
         $this->assertSame('pending', Booking::query()->firstOrFail()->status);
     }
+
+    public function test_confirm_revalidates_booking_date_before_creating_booking(): void
+    {
+        $service = Service::query()->where('slug', 'facial')->firstOrFail();
+
+        Livewire::test(BookingWizard::class)
+            ->set('serviceId', (string) $service->id)
+            ->set('date', '26-12-2026')
+            ->set('time', '10:00')
+            ->set('clientName', 'Beauty Client')
+            ->set('phone', '01712345678')
+            ->set('remindersConsent', '0')
+            ->call('confirmBooking')
+            ->assertHasErrors(['date' => 'date_format']);
+
+        $this->assertDatabaseCount('bookings', 0);
+    }
 }

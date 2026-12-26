@@ -89,8 +89,11 @@ class BookingWizard extends Component
     public function continueToClient(): void
     {
         $this->validate([
-            'date' => ['required', 'date', 'after_or_equal:today'],
+            'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
             'time' => ['required', 'date_format:H:i'],
+        ], [
+            'date.date_format' => 'তারিখটি ক্যালেন্ডার থেকে আবার নির্বাচন করুন।',
+            'date.after_or_equal' => 'অতীতের তারিখে বুকিং করা যাবে না।',
         ]);
 
         if (! in_array($this->time, app(BookingService::class)->availableSlots($this->service(), $this->date), true)) {
@@ -153,10 +156,19 @@ class BookingWizard extends Component
         }
 
         $this->validate([
+            'serviceId' => ['required', 'exists:services,id'],
+            'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'time' => ['required', 'date_format:H:i'],
             'clientName' => ['required', 'string', 'min:2', 'max:120'],
             'phone' => ['required', 'regex:/^(?:\\+?88)?01[3-9]\\d{8}$/'],
+            'whatsappPhone' => ['nullable', 'regex:/^(?:\\+?88)?01[3-9]\\d{8}$/'],
+            'email' => ['nullable', 'email', 'max:255'],
+            'clientNote' => ['nullable', 'string', 'max:2000'],
             'remindersConsent' => ['required', 'in:0,1'],
             'honeypot' => ['prohibited'],
+        ], [
+            'date.date_format' => 'তারিখটি ক্যালেন্ডার থেকে আবার নির্বাচন করুন।',
+            'date.after_or_equal' => 'অতীতের তারিখে বুকিং করা যাবে না।',
         ]);
         $key = 'booking:'.hash('sha256', request()->ip().'|'.BangladeshPhone::normalize($this->phone));
         if (RateLimiter::tooManyAttempts($key, 5)) {

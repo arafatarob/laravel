@@ -11,6 +11,7 @@ use App\Models\Service;
 use App\Support\BangladeshPhone;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -58,6 +59,14 @@ class BookingService
 
     public function create(array $data, ?int $createdBy = null): Booking
     {
+        Validator::make($data, [
+            'date' => ['required', 'date_format:Y-m-d'],
+            'time' => ['required', 'date_format:H:i'],
+        ], [
+            'date.date_format' => 'তারিখটি সঠিক ফরম্যাটে নির্বাচন করুন।',
+            'time.date_format' => 'সময়টি সঠিক ফরম্যাটে নির্বাচন করুন।',
+        ])->validate();
+
         $service = Service::query()->where('is_active', true)->findOrFail($data['service_id']);
         $date = Carbon::createFromFormat('!Y-m-d', $data['date'], config('app.timezone'));
         $time = Carbon::createFromFormat('!H:i', $data['time'], config('app.timezone'));

@@ -69,6 +69,20 @@ class BookingServiceTest extends TestCase
         $bookingService->reschedule($other, $date, '10:30');
     }
 
+    public function test_invalid_date_is_rejected_before_carbon_parsing(): void
+    {
+        $service = Service::query()->where('slug', 'facial')->firstOrFail();
+
+        try {
+            app(BookingService::class)->create($this->data($service->id, '26-12-2026'));
+            $this->fail('An invalid booking date should be rejected.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('date', $exception->errors());
+        }
+
+        $this->assertDatabaseCount('bookings', 0);
+    }
+
     private function data(int $serviceId, string $date): array
     {
         return [
