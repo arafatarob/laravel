@@ -9,3 +9,13 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@layer components {
+    .admin-link {
+        @apply rounded-xl px-3 py-2 text-sm text-stone-700 hover:bg-rose-100 hover:text-rose-900;
+    }
+
+    .form-control {
+        @apply mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-100;
+    }
+}

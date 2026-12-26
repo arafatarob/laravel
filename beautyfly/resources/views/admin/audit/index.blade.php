@@ -1,0 +1,6 @@
+@extends('layouts.admin')
+@section('title', 'অডিট লগ')
+@section('content')
+<div class="flex flex-wrap items-center justify-between gap-3"><h1 class="font-serif text-3xl font-semibold">অডিট লগ</h1><a href="{{ route('admin.audit.export') }}" class="rounded-xl border bg-white px-4 py-2 text-sm">CSV এক্সপোর্ট</a></div>
+<div class="mt-5 overflow-x-auto rounded-2xl border border-rose-100 bg-white p-4"><table class="w-full min-w-[750px] text-left text-xs"><thead class="border-b text-stone-500"><tr><th class="py-3">সময়</th><th>ব্যবহারকারী</th><th>কাজ</th><th>রেকর্ড</th><th>IP</th><th>পরিবর্তন</th></tr></thead><tbody>@foreach($logs as $log)<tr class="border-b border-stone-100 align-top"><td class="py-3">{{ $log->created_at?->format('d-m-Y H:i:s') }}</td><td>{{ $log->user?->email ?? '—' }}</td><td>{{ $log->action }}</td><td>{{ class_basename($log->subject_type ?? '') }} {{ $log->subject_id }}</td><td>{{ $log->ip_address }}</td><td><details><summary class="cursor-pointer text-rose-800">দেখুন</summary><pre class="mt-2 max-w-sm whitespace-pre-wrap">{{ json_encode(['old' => $log->old_values, 'new' => $log->new_values], JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE) }}</pre></details></td></tr>@endforeach</tbody></table><div class="mt-4">{{ $logs->links() }}</div></div>
+@endsection
