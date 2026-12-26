@@ -28,6 +28,7 @@
                 <a class="admin-link" href="{{ route('admin.settings.index') }}">স্টুডিও তথ্য</a>
                 <a class="admin-link" href="{{ route('admin.gallery.index') }}">গ্যালারি</a>
                 <a class="admin-link" href="{{ route('admin.templates.index') }}">বার্তার টেমপ্লেট</a>
+                <a class="admin-link" href="{{ route('admin.notifications.index') }}">নোটিফিকেশন</a>
                 <a class="admin-link" href="{{ route('admin.audit.index') }}">অডিট লগ</a>
             @endif
             @if(auth()->user()->hasPermission('bookings'))<a class="admin-link" href="{{ route('admin.bookings.index') }}">বুকিং</a>@endif

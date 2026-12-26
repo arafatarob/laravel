@@ -1,0 +1,6 @@
+@extends('layouts.admin')
+@section('title', 'নোটিফিকেশন')
+@section('content')
+<h1 class="font-serif text-3xl font-semibold">নোটিফিকেশন লগ</h1>
+<div class="mt-5 overflow-x-auto rounded-2xl border border-rose-100 bg-white p-4"><table class="w-full min-w-[720px] text-left text-sm"><thead class="border-b text-stone-500"><tr><th class="py-3">সময়</th><th>ক্লায়েন্ট</th><th>ইভেন্ট</th><th>চ্যানেল</th><th>অবস্থা</th><th>চেষ্টা</th><th></th></tr></thead><tbody>@forelse($notifications as $notification)<tr class="border-b border-stone-100 align-top"><td class="py-3">{{ $notification->created_at->format('d-m-Y H:i') }}</td><td>{{ $notification->client?->name ?? '—' }}</td><td>{{ $notification->event }}</td><td>{{ $notification->channel }}</td><td>{{ $notification->status }}</td><td>{{ $notification->attempts }}</td><td>@if($notification->status === 'failed')<form method="POST" action="{{ route('admin.notifications.retry', $notification) }}">@csrf<button class="text-rose-800">আবার চেষ্টা</button></form><p class="mt-1 max-w-xs text-xs text-rose-700">{{ $notification->error }}</p>@endif</td></tr>@empty<tr><td colspan="7" class="py-6 text-center text-stone-500">এখনো নোটিফিকেশন নেই।</td></tr>@endforelse</tbody></table><div class="mt-4">{{ $notifications->links() }}</div></div>
+@endsection
