@@ -1,5 +1,15 @@
+// greeting js
+document.addEventListener('DOMContentLoaded', function(){
+  const greeting = document.querySelector('.greeting');
+  const hour = new Date().getHours();
 
+  greeting.textContent =
+                        hour < 12 ? "Good Morning ⛅,"  :
+                        hour < 18 ? "Good Afternoon 🌞," :
+                                    "Good Evening 🌛," ;
+});
 
+// side bar js
 document.addEventListener('DOMContentLoaded', function(){
   // sidebar page location js
     const sidebarMenu = document.querySelectorAll('.sidebar_menu ul li a');

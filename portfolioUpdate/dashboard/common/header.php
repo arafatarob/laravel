@@ -3,8 +3,8 @@
 ?>
 <header>
   <div class="welcome">
-    Welcome back, <span><?php echo $_SESSION['user_name']; ?></span>
-    &nbsp;·&nbsp; <?php echo $_SESSION['user_role']; ?> Dashboard
+    <span class="greeting"></span> <span><?php echo $_SESSION['user_name']; ?></span>
+    &nbsp;·&nbsp; Welcome to your, <?php echo $_SESSION['user_role']; ?> Dashboard
   </div>
   <div class="account_info">
     <div class="toggle_container">

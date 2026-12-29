@@ -47,6 +47,7 @@
     /* ── Account Widget ── */
     .account-widget {
       position: relative;
+      width: 270px;
     }
 
     .account-trigger {
@@ -60,6 +61,7 @@
       cursor: pointer;
       transition: all 0.25s ease;
       backdrop-filter: blur(10px);
+      width: auto;
     }
 
     .account-trigger:hover {
@@ -320,9 +322,9 @@
   <?php if (!isset($_SESSION['user_role'])) { ?>
 
     <div class="header-btns">
-      <!-- <span class="btn-outline">
+      <span class="btn-outline">
         <a href="./auth/login.php">Login</a>
-      </span> -->
+      </span>
       <span class="btn-primary">
         <a href="./auth/user_singup.php">get started</a>
       </span>
