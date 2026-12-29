@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-kohl-50: #f5f5f2;
+    --color-kohl-100: #e8eae5;
+    --color-kohl-200: #d1d6ce;
+    --color-kohl-300: #afb8ae;
+    --color-kohl-400: #87918a;
+    --color-kohl-500: #66716a;
+    --color-kohl-600: #4d5952;
+    --color-kohl-700: #39443e;
+    --color-kohl-800: #26312b;
+    --color-kohl-900: #1a241e;
+    --color-kohl-950: #101812;
+    --color-aurora-50: #eef8f4;
+    --color-aurora-100: #d8efe5;
+    --color-aurora-200: #b8e2d2;
+    --color-aurora-300: #8dd0b8;
+    --color-aurora-400: #5db99c;
+    --color-aurora-500: #329d82;
+    --color-aurora-600: #24816d;
+    --color-aurora-700: #1d695c;
+    --color-aurora-800: #19554c;
+    --color-aurora-900: #16463f;
+    --color-aurora-950: #10332e;
+    --color-ember-50: #fff4ec;
+    --color-ember-100: #fde5d3;
+    --color-ember-200: #f9c9a9;
+    --color-ember-300: #efa77e;
+    --color-ember-400: #df845a;
+    --color-ember-500: #ca653c;
+    --color-ember-600: #b34f2c;
+    --color-ember-700: #933e25;
+    --color-ember-800: #75331f;
+    --color-ember-900: #602b1e;
+    --color-ember-950: #3e1b14;
+    --color-stone-50: #f5f5f2;
+    --color-stone-100: #e8eae5;
+    --color-stone-200: #d1d6ce;
+    --color-stone-300: #afb8ae;
+    --color-stone-400: #87918a;
+    --color-stone-500: #66716a;
+    --color-stone-600: #4d5952;
+    --color-stone-700: #39443e;
+    --color-stone-800: #26312b;
+    --color-stone-900: #1a241e;
+    --color-stone-950: #101812;
+    --color-rose-50: #fff4ec;
+    --color-rose-100: #fde5d3;
+    --color-rose-200: #f9c9a9;
+    --color-rose-300: #efa77e;
+    --color-rose-400: #df845a;
+    --color-rose-500: #ca653c;
+    --color-rose-600: #b34f2c;
+    --color-rose-700: #933e25;
+    --color-rose-800: #75331f;
+    --color-rose-900: #602b1e;
+    --color-rose-950: #3e1b14;
+}
+
+@layer components {
+    .admin-link {
+        @apply rounded-xl px-3 py-2 text-sm text-kohl-700 hover:bg-aurora-100 hover:text-aurora-900;
+    }
+
+    .form-control {
+        @apply mt-1 w-full rounded-xl border border-kohl-200 bg-white px-3 py-2.5 text-sm focus:border-aurora-500 focus:outline-none focus:ring-2 focus:ring-aurora-100;
+    }
+
+    .brand-cta {
+        @apply rounded-full bg-ember-700 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-ember-800;
+    }
+
+    .brand-outline {
+        @apply rounded-full border border-aurora-700/30 bg-white/70 px-6 py-3 text-sm font-semibold text-aurora-900 transition hover:bg-aurora-50;
+    }
+
+    .aurora-card {
+        @apply rounded-2xl border border-aurora-100 bg-aurora-50;
+    }
+}
